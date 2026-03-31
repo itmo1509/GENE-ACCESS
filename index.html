@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENE ACCESS — Преодолевая границы редких заболеваний</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: shimmer 20s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from { transform: translate(0, 0); }
+            to { transform: translate(50px, 50px); }
+        }
+
+        .logo {
+            font-size: 52px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo i {
+            margin-right: 15px;
+            font-size: 48px;
+        }
+
+        .slogan {
+            font-size: 18px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 30px auto;
+            display: block;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .hero-icon {
+            font-size: 64px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: #555;
+            max-width: 1100px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2c3e50;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid #2c3e50;
+        }
+
+        .btn-secondary:hover {
+            background: #2c3e50;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title i {
+            margin-right: 15px;
+            color: #3498db;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Why Choose Us Section */
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .why-us-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #3498db;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-us-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.03) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .why-us-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .why-us-card:nth-child(2) { border-top-color: #2ecc71; }
+        .why-us-card:nth-child(3) { border-top-color: #e74c3c; }
+        .why-us-card:nth-child(4) { border-top-color: #f39c12; }
+        .why-us-card:nth-child(5) { border-top-color: #9b59b6; }
+
+        .why-us-icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+
+        .why-us-card:nth-child(2) .why-us-icon { color: #2ecc71; }
+        .why-us-card:nth-child(3) .why-us-icon { color: #e74c3c; }
+        .why-us-card:nth-child(4) .why-us-icon { color: #f39c12; }
+        .why-us-card:nth-child(5) .why-us-icon { color: #9b59b6; }
+
+        .why-us-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .why-us-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .why-us-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .why-us-list li:last-child {
+            border-bottom: none;
+        }
+
+        .why-us-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: #2ecc71;
+            font-size: 14px;
+        }
+
+        .why-us-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Expert Opinions */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .quote-card {
+            background-color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 60px;
+            color: #3498db20;
+            font-family: serif;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .quote-icon {
+            color: #3498db;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .quote-text {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-size: 13px;
+            color: #777;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quote-author i {
+            font-size: 14px;
+        }
+
+        /* Tariff Plans */
+        .plans-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .plan-card {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            flex: 1;
+            min-width: 320px;
+            max-width: 380px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .plan-header {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+
+        .plan-header.start { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .plan-header.navigator { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .plan-header.therapy { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+
+        .plan-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .plan-subtitle {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .plan-price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .plan-price.start { color: #3498db; }
+        .plan-price.navigator { color: #2ecc71; }
+        .plan-price.therapy { color: #e74c3c; }
+
+        .plan-features {
+            text-align: left;
+            margin-bottom: 25px;
+            flex: 1;
+        }
+
+        .feature-category {
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 15px 0 8px 0;
+            font-size: 14px;
+            border-left: 3px solid #3498db;
+            padding-left: 10px;
+        }
+
+        .feature-category:first-child {
+            margin-top: 0;
+        }
+
+        .plan-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .plan-features li {
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .plan-features li i {
+            color: #2ecc71;
+            font-size: 12px;
+            margin-top: 3px;
+            min-width: 14px;
+        }
+
+        .plan-features li i.fa-times-circle {
+            color: #e74c3c;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-left: 5px;
+            color: #666;
+        }
+
+        .money-back {
+            font-size: 11px;
+            color: #27ae60;
+            text-align: center;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .plan-button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .plan-button.start { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .plan-button.navigator { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .plan-button.therapy { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+
+        .plan-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a252f, #2c3e50);
+            color: #ecf0f1;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section p {
+            font-size: 13px;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 24px;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 16px;
+            text-align: center;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .modal-price {
+            font-size: 20px;
+            color: #3498db;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .modal-button {
+            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .modal-button:hover {
+            transform: scale(1.02);
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 36px; }
+            .hero-title { font-size: 28px; }
+            .section-title { font-size: 24px; }
+            .plan-card { min-width: 280px; }
+            .quotes-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-dna"></i>
+            GENE ACCESS
+        </div>
+        <div class="slogan">Преодолевая границы редких заболеваний через технологии редактирования генома.</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-icon">
+                <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <div class="hero-title">Доступ к генной терапии — каждому</div>
+            <div class="hero-desc">
+                GENE ACCESS — платформа для пациентов с редкими заболеваниями и их семей. 
+                Мы объединяем ИИ-навигацию, образовательные ресурсы и доступ к инновационным терапиям.
+                <br><br>
+                Присоединяйтесь к будущему медицины уже сегодня.
+            </div>
+            <img src="https://s10.iimage.su/s/31/gQbUt5zx3gwo14BF3QBHGM3OBWLd9y9m8HCf6yzXK.jpg" alt="Medical Technology" class="hero-image">
+            
+            <div class="hero-buttons">
+                <a href="https://sites.google.com/view/geneaccess/главная-страница" class="btn-primary" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                    Подробнее на сайте
+                </a>
+                <a href="#plans" class="btn-secondary">
+                    <i class="fas fa-tags"></i>
+                    Выбрать тариф
+                </a>
+            </div>
+        </div>
+
+        <!-- Why Choose Us Section -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-award"></i>
+                Почему выбирают нас
+            </div>
+            <div class="why-us-grid">
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="why-us-title">Научная обоснованность</div>
+                    <ul class="why-us-list">
+                        <li>Все рекомендации базируются на данных из рецензируемых исследований и клинических испытаний</li>
+                        <li>Интеграция с базами данных: ClinVar, OMIM, gnomAD — более 7000 описанных редких заболеваний</li>
+                        <li>Алгоритмы диагностики обучены на данных с подтверждённой валидацией (чувствительность >92%, специфичность >89%)</li>
+                    </ul>
+                    <img src="https://s10.iimage.su/s/31/gR6Qi2xxkJGMJmWsv8NGDhlqKwd72lMdCjEws5Yoj.jpg" alt="Research" class="why-us-image">
+                </div>
+
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="why-us-title">Этичность и безопасность</div>
+                    <ul class="why-us-list">
+                        <li>Строгое соблюдение принципов информированного согласия и конфиденциальности (соответствие GDPR, HIPAA)</li>
+                        <li>Работа только с соматическими клетками — исключение редактирования зародышевой линии</li>
+                        <li>Прозрачная политика использования данных: пациент контролирует, кому и для каких целей передаётся его генетическая информация</li>
+                    </ul>
+                    <img src="https://s10.iimage.su/s/31/gb5iEeoxwszaIAbNWJHu8AVpPQwyKBnQ4QnUrZqDb.jpg" alt="Security" class="why-us-image">
+                </div>
+
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="why-us-title">Доступность</div>
+                    <ul class="why-us-list">
+                        <li>Многоязычная поддержка и локализация контента для разных регионов</li>
+                        <li>Программа финансовой поддержки для пациентов из стран с низким уровнем дохода</li>
+                        <li>Партнёрство с государственными системами здравоохранения для интеграции в ОМС/страховые программы</li>
+                    </ul>
+                </div>
+
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="why-us-title">Скорость и точность</div>
+                    <ul class="why-us-list">
+                        <li>Сокращение времени на постановку диагноза с 5–7 лет до 3–6 месяцев за счёт AI-анализа</li>
+                        <li>Автоматический подбор релевантных клинических испытаний в реальном времени</li>
+                        <li>Персонализированные протоколы наблюдения на основе динамики заболевания</li>
+                    </ul>
+                </div>
+
+                <div class="why-us-card">
+                    <div class="why-us-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="why-us-title">Комплексный подход</div>
+                    <ul class="why-us-list">
+                        <li>Единая экосистема: диагностика → образование → финансирование → терапия → поддержка</li>
+                        <li>Мультидисциплинарная команда: генетики, биоинформатики, юристы, психологи, пациент-адвокаты</li>
+                        <li>Интеграция с телемедицинскими сервисами для удалённых консультаций</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Активных пациентов</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-flask"></i>
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Клинических исследований</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-globe"></i>
+                    <div class="stat-number">45+</div>
+                    <div class="stat-label">Стран-участниц</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-microscope"></i>
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Удовлетворённых пациентов</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tariff Plans Section -->
+        <div class="section" id="plans">
+            <div class="section-title">
+                <i class="fas fa-tags"></i>
+                Тарифные планы
+            </div>
+            <div class="plans-container">
+                <!-- Start Plan -->
+                <div class="plan-card">
+                    <div class="plan-header start">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="plan-content">
+                        <div class="plan-title">Start</div>
+                        <div class="plan-subtitle">Базовый</div>
+                        <div class="plan-price start">Бесплатно / $9.99 в месяц</div>
+                        <div class="plan-features">
+                            <div class="feature-category">Для тех, кто только начинает поиск ответов</div>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Библиотека статей о 7000+ редких заболеваниях</li>
+                                <li><i class="fas fa-check-circle"></i> Видео-курсы «Генетика простым языком»</li>
+                                <li><i class="fas fa-check-circle"></i> Глоссарий медицинских терминов</li>
+                                <li><i class="fas fa-check-circle"></i> Доступ к открытым форумам поддержки</li>
+                                <li><i class="fas fa-check-circle"></i> Календарь вебинаров для пациентов</li>
+                                <li><i class="fas fa-check-circle"></i> Базовый чек-лист «Как подготовиться к визиту к генетику»</li>
+                                <li><i class="fas fa-check-circle"></i> Список вопросов врачу</li>
+                            </ul>
+                        </div>
+                        <button class="plan-button start" onclick="openPurchaseModal('Start (Базовый)', 'Бесплатно / $9.99 в месяц')">Начать бесплатно</button>
+                    </div>
+                </div>
+
+                <!-- Navigator Plan -->
+                <div class="plan-card">
+                    <div class="plan-header navigator">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <div class="plan-content">
+                        <div class="plan-title">Navigator</div>
+                        <div class="plan-subtitle">Навигатор</div>
+                        <div class="plan-price navigator">$49.99 в месяц или $499 в год <span class="badge">экономия 17%</span></div>
+                        <div class="plan-features">
+                            <div class="feature-category">Для пациентов в «диагностической одиссее»</div>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Всё, что в тарифе Start</li>
+                                <li><i class="fas fa-robot"></i> AI-Ассистент диагностики: анализ симптомов и семейного анамнеза</li>
+                                <li><i class="fas fa-chart-line"></i> Вероятностный список заболеваний для проверки у врача</li>
+                                <li><i class="fas fa-vial"></i> Рекомендации: какие генетические тесты сдать в первую очередь</li>
+                                <li><i class="fas fa-file-alt"></i> Расшифровка результатов тестов из любой лаборатории</li>
+                                <li><i class="fas fa-user-md"></i> База проверенных врачей-генетиков и центров</li>
+                                <li><i class="fas fa-video"></i> Помощь в записи на телемедицинскую консультацию</li>
+                                <li><i class="fas fa-list-ol"></i> Персональный план действий: от анализов до квоты</li>
+                            </ul>
+                            <div class="money-back">30 дней гарантия возврата средств, если диагноз не будет уточнен</div>
+                        </div>
+                        <button class="plan-button navigator" onclick="openPurchaseModal('Navigator (Навигатор)', '$49.99 в месяц или $499 в год')">Оформить подписку Navigator</button>
+                    </div>
+                </div>
+
+                <!-- Therapy Plan -->
+                <div class="plan-card">
+                    <div class="plan-header therapy">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="plan-content">
+                        <div class="plan-title">Therapy</div>
+                        <div class="plan-subtitle">Терапия</div>
+                        <div class="plan-price therapy">$149.99 в месяц</div>
+                        <div class="plan-features">
+                            <div class="feature-category">Комплексная поддержка для тех, кому поставлен диагноз</div>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Всё, что в тарифе Navigator</li>
+                                <li><i class="fas fa-flask"></i> Доступ к клиническим испытаниям (Phase I-III)</li>
+                                <li><i class="fas fa-link"></i> Прямая связь с координаторами исследований</li>
+                                <li><i class="fas fa-bell"></i> Мониторинг новых одобренных терапий (включая CRISPR-препараты)</li>
+                                <li><i class="fas fa-coins"></i> Финансовый консьерж: помощь в оформлении документов для страховых компаний</li>
+                                <li><i class="fas fa-hand-holding-usd"></i> Доступ к закрытой краудфандинговой платформе</li>
+                                <li><i class="fas fa-gavel"></i> Консультация юриста по получению квот и льготных лекарств</li>
+                                <li><i class="fas fa-headset"></i> Персональный куратор (медик + соцработник) 24/7</li>
+                                <li><i class="fas fa-stethoscope"></i> Организация вторых мнений от ведущих мировых экспертов</li>
+                                <li><i class="fas fa-comments"></i> Закрытое комьюнити и психологическая помощь для всей семьи</li>
+                            </ul>
+                        </div>
+                        <button class="plan-button therapy" onclick="openPurchaseModal('Therapy (Терапия)', '$149.99 в месяц')">Стать участником программы Therapy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expert Opinions Section -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-chalkboard-user"></i>
+                Экспертные мнения
+            </div>
+            <div class="quotes-grid">
+                <div class="quote-card">
+                    <div class="quote-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="quote-text">Доступ к генной терапии не должен зависеть от географии или дохода. GENE ACCESS делает важный шаг к демократизации этих технологий.</div>
+                    <div class="quote-author"><i class="fas fa-star"></i> Д-р Елена Морозова</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-icon"><i class="fas fa-brain"></i></div>
+                    <div class="quote-text">ИИ-навигатор способен стать тем самым 'вторым мнением', которого так часто не хватает пациентам с редкими заболеваниями.</div>
+                    <div class="quote-author"><i class="fas fa-star"></i> Проф. Андрей Волков</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-icon"><i class="fas fa-heart"></i></div>
+                    <div class="quote-text">Как мама ребенка с редким диагнозом, знаю, как важен быстрый доступ к информации. Если технология поможет сократить этот путь для других — это уже победа.</div>
+                    <div class="quote-author"><i class="fas fa-star"></i> Мария К.</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-icon"><i class="fas fa-dna"></i></div>
+                    <div class="quote-text">CRISPR-терапии показывают впечатляющие результаты. Важно, чтобы такие платформы как GENE ACCESS помогали пациентам находить клинические исследования.</div>
+                    <div class="quote-author"><i class="fas fa-star"></i> Д-р Сергей Петренко</div>
+                </div>
+                <div class="quote-card">
+                    <div class="quote-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="quote-text">Образовательный компонент критически важен. Пациенты должны понимать возможности и риски генной терапии, чтобы принимать осознанные решения.</div>
+                    <div class="quote-author"><i class="fas fa-star"></i> Анна Дмитриева</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-dna"></i> GENE ACCESS</h4>
+                <p>Преодолевая границы редких заболеваний через технологии редактирования генома.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-envelope"></i> info@geneaccess.com</p>
+                <p><i class="fas fa-phone"></i> +7 (800) 123-45-67</p>
+                <p><i class="fas fa-map-marker-alt"></i> Москва, Россия</p>
+            </div>
+            <div class="footer-section">
+                <h4>О проекте</h4>
+                <p>Платформа объединяет пациентов и инвесторов для развития генной терапии. Информация основана на научных публикациях и мнениях ведущих экспертов.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 GENE ACCESS. Все права защищены.
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-title" id="modalTitle">Оформление подписки</div>
+            <div id="modalPlanInfo" class="modal-price"></div>
+            <button class="modal-button" onclick="redirectToPayment()">Перейти к оплате</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPlan = null;
+
+        function openPurchaseModal(planTitle, planPrice) {
+            currentPlan = { title: planTitle, price: planPrice };
+            const modal = document.getElementById('purchaseModal');
+            const modalPlanInfo = document.getElementById('modalPlanInfo');
+            
+            modalPlanInfo.innerHTML = `Вы выбрали тариф: ${planTitle}<br><br>Стоимость: ${planPrice}`;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('purchaseModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function redirectToPayment() {
+            if (currentPlan) {
+                window.open('https://example.com/payment', '_blank');
+                closeModal();
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('purchaseModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Smooth scroll and animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.hero, .quote-card, .plan-card, .stat-item, .why-us-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
